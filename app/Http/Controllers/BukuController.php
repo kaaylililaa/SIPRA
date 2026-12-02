@@ -28,7 +28,8 @@ class BukuController extends Controller
         return view('buku.create', compact('kategoris'));
     }
 
-    public function store(Request $request)
+   
+public function store(Request $request)
 {
     $validated = $request->validate([
         'kategori_id' => 'required|exists:kategori,id',
@@ -37,17 +38,26 @@ class BukuController extends Controller
         'nama_penerbit' => 'required|string|max:255',
         'tahun_terbit' => 'required|integer',
         'kode_perpus' => 'nullable|string|max:50',
-        'isbn' => 'nullable|string|max:20',
-        'gambar_sampul' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+        'isbn' => 'nullable|string|max:50',
+        'gambar_sampul' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
     ]);
 
     if ($request->hasFile('gambar_sampul')) {
+
         $file = $request->file('gambar_sampul');
-        $namaFile = time() . '_' . $file->getClientOriginalName();
-        $file->move(
-            public_path('uploads/sampul'),
-            $namaFile
-        );
+
+        $folder = public_path('uploads/sampul');
+
+        // Buat folder jika belum tersedia
+        if (!File::isDirectory($folder)) {
+            File::makeDirectory($folder, 0755, true);
+        }
+
+        // Buat nama file unik
+        $namaFile = uniqid() . '_' . time() . '.' . $file->getClientOriginalExtension();
+
+        // Simpan gambar
+        $file->move($folder, $namaFile);
 
         $validated['gambar_sampul'] = $namaFile;
     }

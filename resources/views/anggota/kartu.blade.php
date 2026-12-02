@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -832,107 +831,114 @@
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
 
 <script>
+
 async function downloadKartuPDF() {
     const tombol = document.querySelector('.btn-download');
 
     try {
-        // Periksa library
         if (typeof html2canvas === 'undefined') {
-            throw new Error('Library html2canvas belum berhasil dimuat.');
+            throw new Error('Library html2canvas belum dimuat.');
         }
 
         if (!window.jspdf) {
-            throw new Error('Library jsPDF belum berhasil dimuat.');
+            throw new Error('Library jsPDF belum dimuat.');
         }
 
         tombol.disabled = true;
-        tombol.innerHTML = '<i class="bi bi-hourglass-split"></i> Membuat PDF...';
+        tombol.innerHTML =
+            '<i class="bi bi-hourglass-split"></i> Membuat PDF...';
 
-        // Tunggu font dan gambar siap
         await document.fonts.ready;
 
-        const gambar = document.querySelectorAll('.kartu-sisi');
+        // Tunggu semua gambar selesai dimuat
+        await Promise.all(
+            Array.from(document.images).map(img => {
+                if (img.complete) return Promise.resolve();
+
+                return new Promise(resolve => {
+                    img.onload = resolve;
+                    img.onerror = resolve;
+                });
+            })
+        );
+
+        const kartu = document.querySelectorAll('.kartu-sisi');
 
         const { jsPDF } = window.jspdf;
+
+        const lebarPDF = 85.6;
+        const tinggiPDF = 54;
 
         const pdf = new jsPDF({
             orientation: 'landscape',
             unit: 'mm',
-            format: [85.6, 54],
+            format: [lebarPDF, tinggiPDF],
             compress: true
         });
 
-        for (let i = 0; i < gambar.length; i++) {
-        const canvas = await html2canvas(gambar[i], {
-            scale: 3,
-            useCORS: true,
-            allowTaint: false,
-            backgroundColor: null,
-            logging: false,
+        for (let i = 0; i < kartu.length; i++) {
 
-            onclone: function (documentClone) {
-                const kartu = documentClone.querySelectorAll('.kartu-sisi');
+            const elemen = kartu[i];
 
-                kartu.forEach(function (item) {
-                    item.style.border = 'none';
-                    item.style.borderRadius = '0';
-                    item.style.outline = 'none';
-                    item.style.boxShadow = 'none';
-                });
+            // Ambil ukuran kartu sebenarnya
+            const ukuran = elemen.getBoundingClientRect();
 
-                const depan = documentClone.querySelector('.kartu-depan');
+            const canvas = await html2canvas(elemen, {
+    scale: 4,
+    width: ukuran.width,
+    height: ukuran.height,
+    useCORS: true,
+    allowTaint: false,
+    backgroundColor: '#ffffff',
+    logging: false,
 
-                if (depan) {
-                    depan.style.background = '#176b3b';
-                    depan.style.border = 'none';
-                    depan.style.borderRadius = '0';
-                    depan.style.overflow = 'hidden';
-                }
+    onclone: function(clonedDoc) {
 
-                const wave = documentClone.querySelector('.depan-wave');
+        const kartuClone = clonedDoc.querySelector(
+            '.kartu-sisi.' + (
+                elemen.classList.contains('kartu-depan')
+                    ? 'kartu-depan'
+                    : 'kartu-belakang'
+            )
+        );
 
-                if (wave) {
-                    wave.style.width = '100%';
-                    wave.style.left = '0';
-                    wave.style.right = '0';
-                }
-            }
-        });
+        if (!kartuClone) return;
 
-            const hasilGambar = canvas.toDataURL('image/jpeg', 0.95);
+        const foto = kartuClone.querySelector('.belakang-foto');
+        const gambar = foto?.querySelector('img');
+
+        if (gambar) {
+            foto.style.backgroundImage = `url("${gambar.src}")`;
+            foto.style.backgroundSize = 'cover';
+            foto.style.backgroundPosition = 'center';
+            gambar.style.display = 'none';
+        }
+    }
+});
+
+            console.log('HASIL PDF:', {
+    canvasWidth: canvas.width,
+    canvasHeight: canvas.height,
+    canvasRatio: canvas.width / canvas.height,
+    targetRatio: 85.6 / 54
+});
+            const hasilGambar = canvas.toDataURL(
+                'image/png'
+            );
 
             if (i > 0) {
-                pdf.addPage([85.6, 54], 'landscape');
+                pdf.addPage([lebarPDF, tinggiPDF], 'landscape');
             }
 
-            const lebarPDF = 85.6;
-const tinggiPDF = 54;
-
-const rasioGambar = canvas.width / canvas.height;
-const rasioKartu = lebarPDF / tinggiPDF;
-
-let lebarGambar, tinggiGambar, posisiX, posisiY;
-
-if (rasioGambar > rasioKartu) {
-    lebarGambar = lebarPDF;
-    tinggiGambar = lebarPDF / rasioGambar;
-    posisiX = 0;
-    posisiY = (tinggiPDF - tinggiGambar) / 2;
-} else {
-    tinggiGambar = tinggiPDF;
-    lebarGambar = tinggiPDF * rasioGambar;
-    posisiX = (lebarPDF - lebarGambar) / 2;
-    posisiY = 0;
-}
-
-pdf.addImage(
-    hasilGambar,
-    'JPEG',
-    posisiX,
-    posisiY,
-    lebarGambar,
-    tinggiGambar
-);
+            // Masukkan gambar sesuai rasio kartu
+            pdf.addImage(
+                hasilGambar,
+                'PNG',
+                0,
+                0,
+                lebarPDF,
+                tinggiPDF
+            );
         }
 
         pdf.save('Kartu-Anggota-SIPRA.pdf');
@@ -940,15 +946,16 @@ pdf.addImage(
     } catch (error) {
 
         console.error('Kesalahan PDF:', error);
-
         alert('PDF gagal dibuat: ' + error.message);
 
     } finally {
 
         tombol.disabled = false;
-        tombol.innerHTML = '<i class="bi bi-file-earmark-pdf-fill"></i> Download PDF';
+        tombol.innerHTML =
+            '<i class="bi bi-file-earmark-pdf-fill"></i> Download PDF';
     }
-    }
+}
+
 </script>
 </body>
 </html>

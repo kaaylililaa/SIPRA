@@ -96,19 +96,35 @@ class BukuController extends Controller
     $buku->isbn = $request->isbn;
     $buku->kategori_id = $request->kategori_id;
 
-    if ($request->hasFile('gambar_sampul')) {
 
-        $file = $request->file('gambar_sampul');
+if ($request->hasFile('gambar_sampul')) {
 
-        $filename = time() . '_' . $file->getClientOriginalName();
+    $file = $request->file('gambar_sampul');
 
-        $file->storeAs(
-            'public',
-            $filename
-        );
+    $filename = time() . '_' . $file->getClientOriginalName();
 
-        $buku->gambar_sampul = $filename;
+    // Pastikan folder tersedia
+    $folder = public_path('uploads/sampul');
+
+    if (!File::isDirectory($folder)) {
+        File::makeDirectory($folder, 0755, true);
     }
+
+    // Hapus sampul lama jika tersedia
+    if ($buku->gambar_sampul) {
+        $gambarLama = $folder . '/' . basename($buku->gambar_sampul);
+
+        if (File::exists($gambarLama)) {
+            File::delete($gambarLama);
+        }
+    }
+
+    // Simpan sampul baru
+    $file->move($folder, $filename);
+
+    $buku->gambar_sampul = $filename;
+}
+
 
     $buku->kode_perpus = $request->kode_perpus;
     $buku->judul_buku = $request->judul_buku;

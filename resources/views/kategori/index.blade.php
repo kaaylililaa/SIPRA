@@ -1,10 +1,15 @@
 @extends('layouts.app')
 
-@section('header-title', 'Kategori Buku')
+@section('header-title', 'KATEGORI BUKU')
 @section('header-description', 'Kelola seluruh koleksi kategori buku Perpustakaan Desa Rajeg Bersatu.')
 @section('header-icon', 'bi bi-card-list')
 
 @section('header-actions')
+
+    <a href="{{ route('buku.index') }}" class="create-back-link">
+        <i class="bi bi-arrow-left"></i>
+        Kembali
+    </a>
 
     <a href="{{ route('kategori.create') }}" class="header-btn-add">
             <i class="bi bi-plus-lg"></i>
@@ -65,9 +70,7 @@
 
                         <td>
                             <div class="nama-kategori">
-                                <div class="kategori-icon">
-                                    <i class="bi bi-book"></i>
-                                </div>
+
                                 <span>{{ $item->nama_kategori }}</span>
                             </div>
                         </td>

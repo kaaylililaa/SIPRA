@@ -5,17 +5,16 @@
 @section('header-title', 'LAPORAN DENDA')
 @section('header-description', 'Laporan nominal denda keterlambatan.')
 
+@section('header-actions')
+    <a href="{{ route('laporan.index') }}" class="create-back-link">
+        <i class="bi bi-arrow-left"></i>
+        Kembali
+    </a>
+@endsection
+
 @section('content')
 
-<div class="laporan-container">
-
-    <div class="laporan-toolbar no-print">
-        <a href="{{ route('laporan.index') }}" class="btn-kembali">
-            <i class="bi bi-arrow-left"></i> Kembali
-        </a>
-    </div>
-
-    <div class="laporan-card-content">
+<div class="laporan-card-content">
 
         <div class="laporan-judul">
             <h2>LAPORAN DENDA KETERLAMBATAN</h2>

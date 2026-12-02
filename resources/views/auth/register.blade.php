@@ -23,11 +23,10 @@
     {{-- Overlay background --}}
     <div class="overlay"></div>
 
-    {{-- Logo kiri atas --}}
-    <div class="logo-area">
-        <img src="{{ asset('images/logo.png') }}" alt="Logo Rajeg Bersatu">
-    </div>
-
+    {{-- Logo tengah atas --}}
+<div class="logo-sipra">
+    <img src="{{ asset('images/logo.png') }}" alt="Logo Rajeg Bersatu">
+</div>
 
     {{-- Tab Login & Daftar --}}
     <div class="auth-tabs">
@@ -42,95 +41,61 @@
 
     </div>
 
+    {{-- Judul Register --}}
+<div class="register-page-title">
+    <h2>DAFTAR AKUN</h2>
+    <p>Buat akun baru untuk mengakses SIPRA</p>
+</div>
 
-    {{-- Card Register --}}
-    <div class="register-card">
+<div class="register-card">
 
-        {{-- Header card --}}
-        <div class="register-header">
+{{-- Card Register --}}
+    <form action="{{ route('register.process') }}" method="POST">
+        @csrf
 
-            <div class="register-icon">
-                <i class="bi bi-person-plus-fill"></i>
-            </div>
-
-            <div class="register-title">
-                <h2>Daftar Akun</h2>
-                <p>Buat akun baru untuk mengakses SIPRA</p>
-            </div>
-
+        {{-- Nama --}}
+        <div class="input-group">
+            <span class="input-icon">
+                <i class="bi bi-person-fill"></i>
+            </span>
+            <input type="text" name="name"
+                placeholder="Nama"
+                value="{{ old('name') }}"
+                required>
         </div>
 
-        <div class="divider"></div>
+        {{-- Email --}}
+        <div class="input-group">
+            <span class="input-icon">
+                <i class="bi bi-envelope-fill"></i>
+            </span>
+            <input type="email" name="email"
+                placeholder="Email"
+                value="{{ old('email') }}"
+                required>
+        </div>
 
-
-        {{-- Form --}}
-       <form action="{{ route('register.process') }}" method="POST">
-
-            @csrf
-
-            {{-- Nama --}}
-            <div class="form-group">
-
-                <label for="name">
-                    Nama
-                </label>
-
-                <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value="{{ old('name') }}"
-                    autocomplete="name"
-                >
-
-            </div>
-
-
-            {{-- Email --}}
-            <div class="form-group">
-
-                <label for="email">
-                    Email
-                </label>
-
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value="{{ old('email') }}"
-                    autocomplete="email"
-                >
-
-            </div>
-
-             {{-- Password --}}
-    <div class="form-group">
-        <label for="password">Password</label>
-
-        <input
-            type="password"
-            id="password"
-            name="password"
-            autocomplete="new-password"
-            required
-        >
+        {{-- Password --}}
+        <div class="input-group">
+            <span class="input-icon">
+                <i class="bi bi-key-fill"></i>
+            </span>
+            <input type="password" name="password"
+                placeholder="Password"
+                required>
+        </div>
 
         @error('password')
-            <small class="error-message">
-                {{ $message }}
-            </small>
+            <small class="error-message">{{ $message }}</small>
         @enderror
-    </div>
 
-            {{-- Tombol daftar --}}
-            <button type="submit" class="btn-daftar">
-                Daftar
-            </button>
+        {{-- Tombol --}}
+        <button type="submit" class="btn-daftar">
+            Daftar
+        </button>
 
-        </form>
-
-    </div>
-
+    </form>
+</div>
 
     {{-- Footer --}}
     <div class="version">

@@ -1,12 +1,11 @@
 @extends('layouts.app')
 
-@section('header-title', 'Detail Peminjam')
+@section('header-title', 'DETAIL PEMINJAM')
 @section('header-description', 'Informasi lengkap peminjam buku Perpustakaan Desa Rajeg Bersatu.')
 @section('header-icon', 'bi bi-journal-bookmark-fill')
 
 @section('header-actions')
-<a href="{{ route('peminjaman.index') }}"
-       class="btn-kembali-data">
+    <a href="{{ route('peminjaman.index') }}" class="create-back-link">
         <i class="bi bi-arrow-left"></i>
         Kembali
     </a>

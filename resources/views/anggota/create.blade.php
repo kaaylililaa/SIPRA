@@ -5,6 +5,15 @@
 @section('header-description', 'Tambahkan data anggota baru Perpustakaan Desa Rajeg Bersatu.')
 @section('header-icon', 'bi bi-plus-circle-fill')
 
+@section('header-icon', 'bi bi-plus-circle-fill')
+
+@section('header-actions')
+    <a href="{{ route('anggota.index') }}" class="create-back-link">
+        <i class="bi bi-arrow-left"></i>
+        Kembali
+    </a>
+@endsection
+
 @section('content')
 
 <div class="anggota-form-container">
@@ -126,11 +135,6 @@
 
             {{-- TOMBOL --}}
             <div class="anggota-form-footer">
-
-                <a href="{{ route('anggota.index') }}" class="btn-kembali">
-                    <i class="bi bi-arrow-left"></i>
-                    Kembali
-                </a>
 
                 <button type="submit" class="btn-simpan-anggota">
                     <i class="bi bi-check-lg"></i>

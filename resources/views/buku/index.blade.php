@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('header-title', 'Data Buku')
+@section('header-title', 'DATA BUKU')
 @section('header-description', 'Kelola seluruh koleksi buku Perpustakaan Desa Rajeg Bersatu.')
 @section('header-icon', 'bi bi-book-half')
 

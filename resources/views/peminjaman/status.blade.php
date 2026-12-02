@@ -3,13 +3,13 @@
 @section('header-title', $judulHalaman . '')
 @section('header-icon', 'bi bi-book-half')
 
+
 @section('header-actions')
-    <a href="{{ route('peminjaman.index') }}" class="btn-kembali">
+    <a href="{{ route('peminjaman.index') }}" class="create-back-link">
         <i class="bi bi-arrow-left"></i>
         Kembali
     </a>
-@endsection
-
+    @endsection
 
 @section('content')
 

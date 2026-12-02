@@ -1,17 +1,16 @@
 @extends('layouts.app')
 
-@section('header-title', 'Data User')
+@section('header-title', 'DATA USER')
 @section('header-description', 'Kelola pengguna SIPRA.')
 
 @section('header-actions')
     <div class="users-header">
-        <a href="{{ route('users.create') }}" class="btn btn-success">
-            <i class="bi bi-person-plus"></i>
+        <a href="{{ route('users.create') }}" class="btn-tambah-user">
+            <i class="bi bi-person-plus-fill"></i>
             Tambah User
         </a>
     </div>
 @endsection
-
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/users.css') }}">

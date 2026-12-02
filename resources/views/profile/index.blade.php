@@ -1,7 +1,7 @@
 
 @extends('layouts.app')
 
-@section('title', 'Profil Saya - SIPRA')
+@section('title', 'PROFILE - SIPRA')
 @section('header-title', 'Profil Saya')
 @section('header-description', 'Kelola informasi akun SIPRA Anda.')
 @section('header-icon', 'bi bi-person-circle')

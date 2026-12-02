@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('header-title', 'Edit User')
+@section('header-title', 'EDIT USER')
 @section('header-description', 'Perbarui informasi User.')
 @section('header-icon', 'bi bi-pencil')
 

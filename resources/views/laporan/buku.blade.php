@@ -1,19 +1,19 @@
-
 @extends('layouts.app')
 
 @section('title', 'Laporan Buku - SIPRA')
 @section('header-title', 'LAPORAN BUKU TERBARU')
 @section('header-description', 'Laporan penambahan data buku perpustakaan.')
 
+@section('header-icon', 'bi bi-plus-circle-fill')
+
+@section('header-actions')
+    <a href="{{ route('laporan.index') }}" class="create-back-link">
+        <i class="bi bi-arrow-left"></i>
+        Kembali
+    </a>
+@endsection
+
 @section('content')
-
-<div class="laporan-container">
-
-    <div class="laporan-toolbar">
-        <a href="{{ route('laporan.index') }}" class="btn-kembali">
-            <i class="bi bi-arrow-left"></i> Kembali
-        </a>
-    </div>
 
     <div class="laporan-card-content">
 

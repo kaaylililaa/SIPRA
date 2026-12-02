@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('header-title', 'Edit Buku')
+@section('header-title', 'EDIT BUKU')
 @section('header-description', 'Perbarui informasi koleksi buku perpustakaan.')
 @section('header-icon', 'bi bi-pencil')
 

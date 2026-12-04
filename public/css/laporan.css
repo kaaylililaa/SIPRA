@@ -443,3 +443,98 @@
         margin-left: auto !important;
     }
 }
+
+
+/* =========================================
+   PERBAIKAN POSISI CETAK LAPORAN
+========================================= */
+
+@media print {
+
+    @page {
+        size: A4 portrait;
+        margin: 15mm;
+    }
+
+    html,
+    body {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: white !important;
+    }
+
+    /* Hilangkan sidebar dan header aplikasi */
+    .sipra-sidebar,
+    .sidebar,
+    .sipra-header,
+    .no-print {
+        display: none !important;
+    }
+
+    /* Lepaskan layout dari posisi sidebar */
+    .sipra-layout {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .main-content {
+        display: block !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        flex: none !important;
+        transform: none !important;
+    }
+
+    .sipra-page-content {
+        display: block !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+    }
+
+    /* Pusatkan seluruh isi laporan */
+    .laporan-card-content {
+        display: block !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+        transform: none !important;
+    }
+
+    .laporan-judul {
+        text-align: center !important;
+        width: 100% !important;
+    }
+
+    .table-responsive {
+        width: 100% !important;
+        overflow: visible !important;
+        margin: 0 auto !important;
+    }
+
+    .table-laporan {
+        width: 100% !important;
+        margin: 0 auto !important;
+        border-collapse: collapse !important;
+    }
+
+    .jumlah-data,
+    .total-denda {
+        width: 100% !important;
+    }
+
+    .ttd-laporan {
+        margin-left: auto !important;
+        margin-right: 0 !important;
+        text-align: right !important;
+    }
+}

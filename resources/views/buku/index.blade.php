@@ -125,21 +125,37 @@
                 <div class="buku-right">
 
                     @php
-                        $statusBuku = $buku->status ?? 'Tersedia';
+    $statusBuku = $buku->status ?? 'Tersedia';
 
-                        $statusSlug = strtolower(
-                            str_replace(' ', '-', trim((string) $statusBuku))
-                        );
+    $statusClass = $statusBuku === 'Tidak Tersedia'
+        ? 'tidak-tersedia'
+        : 'tersedia';
 
-                        $statusClass = in_array(
-                            $statusSlug,
-                            ['tidak-tersedia', 'dipinjam', 'habis']
-                        ) ? 'tidak-tersedia' : 'tersedia';
-                    @endphp
+    $statusBerikutnya = $statusBuku === 'Tersedia'
+        ? 'Tidak Tersedia'
+        : 'Tersedia';
+@endphp
 
-                    <span class="status {{ $statusClass }}">
-                        {{ $statusBuku }}
-                    </span>
+<form action="{{ route('buku.status', $buku->id) }}"
+      method="POST"
+      class="form-status-buku">
+    @csrf
+    @method('PATCH')
+
+    <input
+        type="hidden"
+        name="status"
+        value="{{ $statusBerikutnya }}"
+    >
+
+    <button
+        type="submit"
+        class="status {{ $statusClass }}"
+        title="Klik untuk mengubah status buku"
+    >
+        {{ $statusBuku }}
+    </button>
+</form>
 
                     <div class="buku-buttons">
 

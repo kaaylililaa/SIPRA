@@ -98,3 +98,6 @@ Route::middleware(['auth'])->group(function () {
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('users', UserController::class);
 });
+
+Route::patch('/buku/{buku}/status', [BukuController::class, 'updateStatus'])
+    ->name('buku.status');

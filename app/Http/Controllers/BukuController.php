@@ -151,6 +151,19 @@ $buku->kategori_id = $request->kategori_id;
         ->with('success', 'Data buku berhasil diperbarui.');
 }
 
+public function updateStatus(Request $request, Buku $buku)
+{
+    $request->validate([
+        'status' => 'required|in:Tersedia,Tidak Tersedia',
+    ]);
+
+    $buku->status = $request->status;
+    $buku->save();
+
+    return redirect()
+        ->route('buku.index')
+        ->with('success', 'Status buku berhasil diperbarui.');
+}
 
 public function destroy(Buku $buku)
 {

@@ -106,36 +106,30 @@
                                         : '-' }}
                                 </td>
 
-                                <td>
-                                    <a
-                                        href="{{ route('users.edit', $user->id) }}"
-                                        class="btn btn-sm btn-warning"
-                                        title="Edit user"
-                                    >
-                                        <i class="bi bi-pencil-square"></i>
-                                        Edit
-                                    </a>
+                               <td>
+    <a
+        href="{{ route('users.edit', $user->id) }}"
+        class="btn btn-sm btn-warning"
+        title="Edit user"
+    >
+        <i class="bi bi-pencil-square"></i>
+        Edit
+    </a>
 
-                                    @if(auth()->id() !== $user->id)
-                                        <form
-                                            action="{{ route('users.destroy', $user->id) }}"
-                                            method="POST"
-                                            onsubmit="return confirm('Yakin ingin menghapus user ini?')"
-                                        >
-                                            @csrf
-                                            @method('DELETE')
-
-                                            <button
-                                                type="submit"
-                                                class="btn btn-sm btn-danger"
-                                                title="Hapus user"
-                                            >
-                                                <i class="bi bi-trash"></i>
-                                                Hapus
-                                            </button>
-                                        </form>
-                                    @endif
-                                </td>
+    @if(auth()->id() !== $user->id)
+        <button
+            type="button"
+            class="btn btn-sm btn-danger"
+            onclick="bukaPopupHapus(
+                '{{ route('users.destroy', $user->id) }}',
+                '{{ addslashes($user->name) }}'
+            )"
+        >
+            <i class="bi bi-trash"></i>
+            Hapus
+        </button>
+    @endif
+</td>
                             </tr>
                         @empty
                             <tr>
@@ -170,4 +164,71 @@
     </div>
 
 </div>
+{{-- POPUP KONFIRMASI HAPUS USER --}}
+<div class="popup-overlay" id="popupHapusUser">
+    <div class="popup-hapus">
+
+        <div class="popup-icon">
+            <i class="bi bi-trash3-fill"></i>
+        </div>
+
+        <h3>Hapus Pengguna?</h3>
+
+        <p>
+            Apakah kamu yakin ingin menghapus pengguna
+            <strong id="namaUserHapus"></strong>?
+            <br>
+            Data yang sudah dihapus tidak dapat dikembalikan.
+        </p>
+
+        <div class="popup-actions">
+            <button
+                type="button"
+                class="popup-btn popup-batal"
+                onclick="tutupPopupHapus()"
+            >
+                Batal
+            </button>
+
+            <form id="formHapusUser" method="POST">
+                @csrf
+                @method('DELETE')
+
+                <button type="submit" class="popup-btn popup-konfirmasi">
+                    <i class="bi bi-trash3"></i>
+                    Ya, Hapus
+                </button>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function bukaPopupHapus(url, nama) {
+        document.getElementById('formHapusUser').action = url;
+        document.getElementById('namaUserHapus').textContent = nama;
+
+        document.getElementById('popupHapusUser')
+            .classList.add('active');
+    }
+
+    function tutupPopupHapus() {
+        document.getElementById('popupHapusUser')
+            .classList.remove('active');
+    }
+
+    document.getElementById('popupHapusUser')
+        .addEventListener('click', function(e) {
+            if (e.target === this) {
+                tutupPopupHapus();
+            }
+        });
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            tutupPopupHapus();
+        }
+    });
+</script>
 @endsection

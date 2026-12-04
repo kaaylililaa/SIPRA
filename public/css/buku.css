@@ -1115,3 +1115,25 @@
 .status-option:hover {
     background: #f0f5f1;
 }
+
+.form-status-buku {
+    margin: 0;
+    padding: 0;
+}
+
+.form-status-buku .status {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.2s ease;
+}
+
+.form-status-buku .status:hover {
+    opacity: 0.8;
+    transform: translateY(-1px);
+}
+
+.form-status-buku .status:focus-visible {
+    outline: 2px solid #333;
+    outline-offset: 3px;
+}

@@ -268,3 +268,133 @@
         grid-column: span 1;
     }
 }   
+
+/* UPLOAD FOTO ANGGOTA */
+.anggota-foto-group {
+    margin-bottom: 5px;
+}
+
+.anggota-foto-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.foto-upload-wrapper input[type="file"] {
+    width: 100%;
+    height: 48px;
+    padding: 7px 10px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    color: #777;
+    cursor: pointer;
+}
+
+.foto-upload-wrapper input[type="file"]::file-selector-button {
+    background: #81C784;
+    color: white;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 7px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 12px;
+    transition: 0.2s;
+}
+
+.foto-upload-wrapper input[type="file"]::file-selector-button:hover {
+    background: #66BB6A;
+}
+
+.foto-upload-wrapper input[type="file"]:focus {
+    outline: none;
+    border-color: #81C784;
+    box-shadow: 0 0 0 3px rgba(129, 199, 132, 0.15);
+}
+
+.foto-hint {
+    display: block;
+    margin-top: 7px;
+    font-size: 11px;
+    color: #999;
+}
+
+/* PREVIEW FOTO ANGGOTA */
+.foto-preview-container {
+    margin-top: 15px;
+    padding: 15px;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    background: #fafafa;
+    width: fit-content;
+    max-width: 100%;
+}
+
+.foto-preview-container img {
+    display: block;
+    width: 130px;
+    height: 150px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 9px;
+    border: 2px solid #81C784;
+}
+
+.foto-preview-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 12px;
+}
+
+.foto-preview-info span {
+    font-size: 11px;
+    color: #777;
+}
+
+.btn-hapus-foto {
+    border: none;
+    background: #fff0f0;
+    color: #e05252;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+}
+
+.btn-hapus-foto:hover {
+    background: #ffe0e0;
+}
+
+/* FOTO LAMA DI HALAMAN EDIT */
+.foto-lama-container {
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    margin-bottom: 15px;
+}
+
+.foto-lama-container img.foto-lama {
+    display: block !important;
+    width: 100px !important;
+    max-width: 100px !important;
+    height: 120px !important;
+    object-fit: cover !important;
+    border-radius: 9px;
+    border: 2px solid #81C784;
+}
+
+.foto-lama-container small {
+    font-size: 11px;
+    color: #888;
+}

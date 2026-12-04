@@ -22,16 +22,36 @@
 
         <form action="{{ route('anggota.store') }}" method="POST" enctype="multipart/form-data">
         
-        <div class="form-group">
+<div class="anggota-foto-group">
     <label for="foto">Foto Anggota</label>
-    <input
-        type="file"
-        name="foto"
-        id="foto"
-        accept="image/*"
-    >
+
+    <div class="foto-upload-wrapper">
+        <input
+            type="file"
+            name="foto"
+            id="foto"
+            accept="image/jpeg,image/png,image/jpg"
+        >
+    </div>
+
+    <small class="foto-hint">
+        Format foto: JPG, JPEG, atau PNG.
+    </small>
+
+    {{-- PREVIEW FOTO --}}
+    <div id="foto-preview-container" class="foto-preview-container" style="display: none;">
+        <img id="foto-preview" src="" alt="Preview Foto Anggota">
+
+        <div class="foto-preview-info">
+            <span>Preview Foto Anggota</span>
+            <button type="button" id="hapus-foto" class="btn-hapus-foto">
+                <i class="bi bi-trash"></i> Hapus Foto
+            </button>
+        </div>
+    </div>
+
     @error('foto')
-        <small class="text-danger">{{ $message }}</small>
+        <small class="form-error">{{ $message }}</small>
     @enderror
 </div>
 
@@ -153,4 +173,50 @@
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/anggota-create.css') }}">
+@endpush
+
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const inputFoto = document.getElementById('foto');
+    const previewContainer = document.getElementById('foto-preview-container');
+    const previewImage = document.getElementById('foto-preview');
+    const hapusFoto = document.getElementById('hapus-foto');
+
+    if (!inputFoto || !previewContainer || !previewImage || !hapusFoto) {
+        return;
+    }
+
+    inputFoto.addEventListener('change', function () {
+        const file = this.files[0];
+
+        if (!file) {
+            previewContainer.style.display = 'none';
+            return;
+        }
+
+        if (!['image/jpeg', 'image/png', 'image/jpg'].includes(file.type)) {
+            alert('Format foto harus JPG, JPEG, atau PNG!');
+            this.value = '';
+            previewContainer.style.display = 'none';
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function (e) {
+            previewImage.src = e.target.result;
+            previewContainer.style.display = 'block';
+        };
+
+        reader.readAsDataURL(file);
+    });
+
+    hapusFoto.addEventListener('click', function () {
+        inputFoto.value = '';
+        previewImage.src = '';
+        previewContainer.style.display = 'none';
+    });
+});
+</script>
 @endpush

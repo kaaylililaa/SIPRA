@@ -83,7 +83,17 @@
             <input type="password" name="password"
                 placeholder="Password"
                 required>
-        </div>
+</div>
+                {{-- Konfirmasi Password --}}
+<div class="input-group">
+    <span class="input-icon">
+        <i class="bi bi-key-fill"></i>
+    </span>
+    <input type="password"
+        name="password_confirmation"
+        placeholder="Konfirmasi Password"
+        required>
+</div>
 
         @error('password')
             <small class="error-message">{{ $message }}</small>

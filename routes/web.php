@@ -16,7 +16,6 @@ Route::get('/', function () {
 });
 
 Route::resource('kategori', KategoriController::class);
-Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
@@ -42,15 +41,6 @@ Route::get('/login', [LoginController::class, 'showLogin'])
 
 Route::post('/login', [LoginController::class, 'login'])
     ->name('login.process');
-
-Route::get('/register', [LoginController::class, 'showRegister'])
-    ->name('register');
-
-Route::post('/register', [LoginController::class, 'register'])
-    ->name('register.process');
-
-Route::post('/logout', [LoginController::class, 'logout'])
-    ->name('logout');
 
 Route::resource('buku', BukuController::class);
 

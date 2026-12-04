@@ -9,14 +9,14 @@ use App\Models\User;
 
 class LoginController extends Controller
 {
+    public function showRegister()
+{
+    return view('auth.register');
+}
+
     public function showLogin()
     {
         return view('auth.login');
-    }
-
-    public function showRegister()
-    {
-        return view('auth.register');
     }
 
     public function login(Request $request)
@@ -37,23 +37,25 @@ class LoginController extends Controller
         ]);
     }
 
-    public function register(Request $request)
-    {
-        $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
-        ]);
+public function register(Request $request)
+{
+    $request->validate([
+        'name' => ['required', 'string', 'max:255'],
+        'email' => ['required', 'email', 'max:255', 'unique:users,email'],
+        'password' => ['required', 'string', 'min:8', 'confirmed'],
+    ]);
 
-        User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make('password123'),
-        ]);
+    User::create([
+        'name' => $request->name,
+        'email' => $request->email,
+        'password' => Hash::make($request->password),
+        'role' => 'petugas',
+    ]);
 
-        return redirect()
-            ->route('login')
-            ->with('success', 'Akun berhasil dibuat.');
-    }
+    return redirect()
+        ->route('login')
+        ->with('success', 'Akun berhasil dibuat.');
+}
 
     public function logout(Request $request)
     {

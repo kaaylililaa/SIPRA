@@ -1337,3 +1337,111 @@
     font-size: 12px;
     pointer-events: none;
 }
+
+/* ==================================
+   YEAR PICKER SIPRA
+================================== */
+
+.year-picker-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.year-picker-wrapper input {
+    width: 100%;
+    cursor: pointer;
+    padding-right: 42px !important;
+    background: #fff;
+}
+
+.year-picker-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #70bd7b;
+    font-size: 16px;
+    pointer-events: none;
+}
+
+.year-picker-panel {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 100%;
+    min-width: 250px;
+    padding: 15px;
+    box-sizing: border-box;
+    background: #fff;
+    border: 1px solid #e1ece2;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(35, 75, 45, 0.13);
+    z-index: 1000;
+}
+
+.year-picker-panel.show {
+    display: block;
+}
+
+.year-picker-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.year-picker-header strong {
+    color: #315b3d;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.year-picker-header button {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border: none;
+    border-radius: 7px;
+    background: #edf7ee;
+    color: #4b9959;
+    cursor: pointer;
+}
+
+.year-picker-header button:hover {
+    background: #d9efdc;
+}
+
+.year-picker-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.year-option {
+    height: 38px;
+    border: none;
+    border-radius: 8px;
+    background: #f5f8f5;
+    color: #526b57;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.year-option:hover {
+    background: #e3f3e5;
+    color: #368448;
+}
+
+.year-option.selected {
+    background: #72c27d;
+    color: #fff;
+    font-weight: 600;
+}
+
+.year-option.current {
+    border: 1px solid #72c27d;
+}

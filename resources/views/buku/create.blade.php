@@ -162,29 +162,46 @@
 
 
                         <div class="form-group">
-                            <label for="tahun_terbit">
-                                Tahun Terbit
-                            </label>
+    <label for="tahun_terbit">Tahun Terbit</label>
 
-                            <input
-                                type="number"
-                                id="tahun_terbit"
-                                name="tahun_terbit"
-                                value="{{ old('tahun_terbit') }}"
-                                min="1000"
-                                max="9999"
-                                required
-                            >
+    <div class="year-picker-wrapper">
+        <input
+            type="text"
+            id="tahun_terbit"
+            name="tahun_terbit"
+            value="{{ old('tahun_terbit') }}"
+            placeholder="Pilih tahun terbit"
+            readonly
+            required
+        >
 
-                            @error('tahun_terbit')
-                                <small class="form-error">
-                                    {{ $message }}
-                                </small>
-                            @enderror
-                        </div>
+        <i class="bi bi-calendar3 year-picker-icon"></i>
 
-                    </div>
+        <div class="year-picker-panel" id="yearPickerPanel">
 
+            <div class="year-picker-header">
+                <button type="button" id="prevYears">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+
+                <strong id="yearRange"></strong>
+
+                <button type="button" id="nextYears">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+            </div>
+
+            <div class="year-picker-grid" id="yearGrid"></div>
+
+        </div>
+    </div>
+
+    @error('tahun_terbit')
+        <small class="form-error">
+            {{ $message }}
+        </small>
+    @enderror
+</div>
 
                     {{-- ROW 3 --}}
                     <div class="form-row">
@@ -358,4 +375,87 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const yearInput = document.getElementById('tahun_terbit');
+    const yearPanel = document.getElementById('yearPickerPanel');
+    const yearGrid = document.getElementById('yearGrid');
+    const yearRange = document.getElementById('yearRange');
+
+    const prevButton = document.getElementById('prevYears');
+    const nextButton = document.getElementById('nextYears');
+
+    const currentYear = new Date().getFullYear();
+
+    let selectedYear = parseInt(yearInput.value) || null;
+    let rangeStart = Math.floor(
+        (selectedYear || currentYear) / 12
+    ) * 12;
+
+    function renderYears() {
+
+        yearGrid.innerHTML = '';
+
+        const rangeEnd = rangeStart + 11;
+
+        yearRange.textContent = rangeStart + ' - ' + rangeEnd;
+
+        for (let year = rangeStart; year <= rangeEnd; year++) {
+
+            const button = document.createElement('button');
+
+            button.type = 'button';
+            button.className = 'year-option';
+            button.textContent = year;
+
+            if (year === selectedYear) {
+                button.classList.add('selected');
+            }
+
+            if (year === currentYear) {
+                button.classList.add('current');
+            }
+
+            button.addEventListener('click', function () {
+
+                selectedYear = year;
+                yearInput.value = year;
+
+                yearPanel.classList.remove('show');
+
+                renderYears();
+            });
+
+            yearGrid.appendChild(button);
+        }
+    }
+
+    yearInput.addEventListener('click', function () {
+        yearPanel.classList.toggle('show');
+        renderYears();
+    });
+
+    prevButton.addEventListener('click', function () {
+        rangeStart -= 12;
+        renderYears();
+    });
+
+    nextButton.addEventListener('click', function () {
+        rangeStart += 12;
+        renderYears();
+    });
+
+    document.addEventListener('click', function (event) {
+
+        if (!event.target.closest('.year-picker-wrapper')) {
+            yearPanel.classList.remove('show');
+        }
+
+    });
+
+    renderYears();
+
+});
+</script>
 @endsection

@@ -33,7 +33,7 @@
             <input type="number" name="tahun" value="{{ $tahun }}">
 
             <button type="submit">
-                <i class="bi bi-search"></i> Tampilkan
+                <i class="bi bi-search-heart"></i> Tampilkan
             </button>
 
             <button type="button" onclick="window.print()" class="btn-cetak">

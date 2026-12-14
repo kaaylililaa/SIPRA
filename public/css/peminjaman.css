@@ -1101,3 +1101,29 @@ body .modal-content.modal-kategori {
         padding: 25px 20px 22px !important;
     }
 }
+
+/* Sembunyikan icon kalender bawaan browser */
+.filter-date::-webkit-calendar-picker-indicator {
+    opacity: 0;
+    position: absolute;
+    right: 0;
+    width: 40px;
+    height: 100%;
+    cursor: pointer;
+}
+
+/* Posisi icon heart */
+.filter-date-wrapper {
+    position: relative;
+}
+
+.filter-date-wrapper > i {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #000000;
+    font-size: 15px;
+    z-index: 2;
+    pointer-events: none;
+}

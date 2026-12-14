@@ -13,7 +13,7 @@
             value="{{ request('search') }}"
         >
         <button type="submit">
-            <i class="bi bi-search"></i>
+            <i class="bi bi-search-heart"></i>
         </button>
     </form>
 

@@ -161,18 +161,16 @@
 
             {{-- TANGGAL --}}
             <div class="filter-date-wrapper">
+    <i class="bi bi-calendar2-heart"></i>
 
-                <i class="bi bi-calendar2-heart"></i>
-
-                <input
-                    type="date"
-                    name="tanggal"
-                    value="{{ request('tanggal') }}"
-                    class="filter-date"
-                    onchange="this.form.submit()"
-                >
-
-            </div>
+    <input
+        type="date"
+        name="tanggal"
+        value="{{ request('tanggal') }}"
+        class="filter-date"
+        onchange="this.form.submit()"
+    >
+</div>
 
         </form>
 

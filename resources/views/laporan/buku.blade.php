@@ -38,7 +38,7 @@
                 value="{{ $tahun }}" min="2000" max="2100">
 
             <button type="submit">
-                <i class="bi bi-search"></i> Tampilkan
+                <i class="bi bi-search-heart"></i> Tampilkan
             </button>
 
             <button type="button" onclick="window.print()" class="btn-cetak">

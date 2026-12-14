@@ -42,6 +42,7 @@
 
         </div>
 
+        <div class="detail-book-layout">
         {{-- INFORMASI UTAMA --}}
         <div class="detail-book-card">
 

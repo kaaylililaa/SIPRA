@@ -70,7 +70,7 @@ public function peminjaman(Request $request)
     ));
 }
 
-    // 3. LAPORAN PENGEMBALIAN
+      // 3. LAPORAN PENGEMBALIAN
     public function pengembalian(Request $request)
     {
         [$bulan, $tahun, $namaBulan] = $this->periode($request);
@@ -87,35 +87,37 @@ public function peminjaman(Request $request)
     }
 
     // 4. LAPORAN PEMBAYARAN DENDA
-    public function denda(Request $request)
-    {
-        [$bulan, $tahun, $namaBulan] = $this->periode($request);
+public function denda(Request $request)
+{
+    [$bulan, $tahun, $namaBulan] = $this->periode($request);
 
-        $data = DB::table('detail_kembali')
-    ->join(
-        'pengembalian',
-        'detail_kembali.pengembalian_id',
-        '=',
-        'pengembalian.id'
-    )
-    ->select(
-        'detail_kembali.*',
-        'pengembalian.created_at'
-    )
-    ->whereMonth('pengembalian.created_at', $bulan)
-    ->whereYear('pengembalian.created_at', $tahun)
-    ->where('detail_kembali.denda', '>', 0)
-    ->orderBy('pengembalian.created_at', 'desc')
-    ->get();
+    $data = DB::table('detail_kembali')
+        ->join(
+            'pengembalian',
+            'detail_kembali.pengembalian_id',
+            '=',
+            'pengembalian.id'
+        )
+        ->select(
+            'detail_kembali.pengembalian_id',
+            'pengembalian.nama_peminjam',
+            'pengembalian.created_at',
+            'pengembalian.denda'
+        )
+        ->whereMonth('pengembalian.created_at', $bulan)
+        ->whereYear('pengembalian.created_at', $tahun)
+        ->where('pengembalian.denda', '>', 0)
+        ->orderBy('pengembalian.created_at', 'desc')
+        ->get();
 
-$totalDenda = $data->sum('denda');
+    $totalDenda = $data->sum('denda');
 
-        return view('laporan.denda', compact(
-            'data',
-            'totalDenda',
-            'bulan',
-            'tahun',
-            'namaBulan'
-        ));
-    }
+    return view('laporan.denda', compact(
+        'data',
+        'totalDenda',
+        'bulan',
+        'tahun',
+        'namaBulan'
+    ));
+}
 }

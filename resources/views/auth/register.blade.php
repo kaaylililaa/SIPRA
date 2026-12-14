@@ -84,6 +84,7 @@
                 placeholder="Password"
                 required>
 </div>
+
                 {{-- Konfirmasi Password --}}
 <div class="input-group">
     <span class="input-icon">

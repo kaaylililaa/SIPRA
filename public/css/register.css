@@ -812,3 +812,44 @@ body::before {
 .register-card {
     top: 310px !important;
 }
+
+
+/* ==============================
+   FIX POSISI FOOTER REGISTER
+============================== */
+
+/* Kembalikan posisi card */
+.register-card {
+    top: 310px !important;
+    padding: 30px 32px 28px !important;
+}
+
+/* Turunkan tulisan Version */
+.version {
+    bottom: 23px !important;
+}
+
+/* Copyright tetap di bawah */
+.copyright {
+    bottom: 5px !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .register-card {
+        top: 210px !important;
+        padding: 25px 20px !important;
+    }
+
+    .version {
+        bottom: 23px !important;
+    }
+
+    .copyright {
+        bottom: 5px !important;
+    }
+}
+
+/* =========================
+   TURUNKAN SELURUH KOMPONEN
+========================= */

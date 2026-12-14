@@ -4,6 +4,13 @@
 @section('header-title', 'DETAIL ANGGOTA')
 @section('header-description', 'Informasi lengkap anggota Perpustakaan Desa Rajeg Bersatu.')
 
+@section('header-actions')
+    <a href="{{ route('anggota.index') }}" class="edit-back-link">
+        <i class="bi bi-arrow-left"></i>
+        Kembali
+    </a>
+@endsection
+
 @section('content')
 
 <div class="anggota-form-container">
@@ -12,7 +19,6 @@
 
         <div class="anggota-detail-heading">
             <div class="anggota-detail-avatar">
-                <i class="bi bi-person-fill"></i>
             </div>
 
             <div>
@@ -51,11 +57,6 @@
         </div>
 
         <div class="anggota-form-footer">
-
-            <a href="{{ route('anggota.index') }}" class="btn-kembali">
-                <i class="bi bi-arrow-left"></i>
-                Kembali
-            </a>
 
             <a href="{{ route('anggota.edit', $anggota->id) }}" class="btn-simpan-anggota">
                 <i class="bi bi-pencil-square"></i>

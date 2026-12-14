@@ -701,12 +701,13 @@
 
 .create-book-actions {
     display: flex;
-    align-items: center;
     justify-content: flex-end;
+    align-items: center;
     gap: 12px;
-    margin-top: 28px;
-    padding-top: 22px;
-    border-top: 1px solid #edf1ed;
+    width: 100%;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eeeeee;
 }
 
 .create-book-actions .btn-cancel,
@@ -1444,4 +1445,42 @@
 
 .year-option.current {
     border: 1px solid #72c27d;
+}
+
+/* =====================================
+   POSISI TOMBOL TAMBAH BUKU
+===================================== */
+
+.create-book-card form {
+    width: 100%;
+}
+
+.create-book-card form .create-book-actions {
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    flex: 0 0 100%;
+    box-sizing: border-box;
+
+    margin-top: 30px !important;
+    padding-top: 20px !important;
+
+    border-top: 1px solid #eeeeee;
+}
+
+/* Tombol */
+.create-book-card .create-book-actions .btn-cancel,
+.create-book-card .create-book-actions .btn-save {
+    flex: 0 0 auto;
+}
+
+/* Tampilan layar kecil */
+@media (max-width: 650px) {
+    .create-book-card form .create-book-actions {
+        flex-direction: row;
+        justify-content: flex-end !important;
+    }
 }

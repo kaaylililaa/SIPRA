@@ -449,3 +449,30 @@
         padding: 10px 15px;
     }
 }
+
+/* FORM TAMBAH USER */
+.user-form-group {
+    margin-bottom: 16px;
+}
+
+.user-form-group label {
+    display: block;
+    margin-bottom: 7px;
+}
+
+.user-form-group .form-control {
+    width: 100%;
+}
+
+/* KETERANGAN PASSWORD */
+.user-form-help {
+    display: block;
+    margin-top: 7px;
+}
+
+/* TOMBOL */
+.user-form-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 5px;
+}

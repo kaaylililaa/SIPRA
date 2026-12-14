@@ -48,29 +48,29 @@
                     <tr>
                         <th>No</th>
                         <th>ID Pengembalian</th>
-                        <th>ID Buku</th>
+                        <th>Nama Peminjam</th>
                         <th>Tanggal Pencatatan</th>
                         <th>Nominal Denda</th>
                     </tr>
                 </thead>
 
                 <tbody>
-                    @forelse($data as $item)
-                        <tr>
-                            <td>{{ $loop->iteration }}</td>
-                            <td>{{ $item->pengembalian_id }}</td>
-                            <td>{{ $item->buku_id }}</td>
-                            <td>{{ \Carbon\Carbon::parse($item->created_at)->format('d/m/Y') }}</td>
-                            <td>Rp{{ number_format($item->denda, 0, ',', '.') }}</td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="5" class="data-kosong">
-                                Tidak ada data denda pada periode ini.
-                            </td>
-                        </tr>
-                    @endforelse
-                </tbody>
+    @forelse($data as $item)
+        <tr>
+            <td>{{ $loop->iteration }}</td>
+            <td>{{ $item->pengembalian_id }}</td>
+            <td>{{ $item->nama_peminjam }}</td>
+            <td>{{ \Carbon\Carbon::parse($item->created_at)->format('d/m/Y') }}</td>
+            <td>Rp{{ number_format($item->denda, 0, ',', '.') }}</td>
+        </tr>
+    @empty
+        <tr>
+            <td colspan="5" class="data-kosong">
+                Tidak ada data pembayaran denda.
+            </td>
+        </tr>
+    @endforelse
+</tbody>
             </table>
         </div>
 

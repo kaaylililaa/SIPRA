@@ -52,15 +52,22 @@ public function status($status)
     {
         $totalPeminjaman = Peminjaman::count();
 
-        $totalDipinjam = Peminjaman::where('status', 'Dipinjam')->count();
+// Hanya menghitung peminjaman yang belum terlambat
+$totalDipinjam = Peminjaman::where('status', 'Dipinjam')
+    ->whereNotNull('tanggal_kembali')
+    ->whereDate('tanggal_kembali', '>=', Carbon::today())
+    ->count();
 
-        $totalDikembalikan = Peminjaman::where('status', 'Dikembalikan')->count();
+// Menghitung buku yang sudah dikembalikan
+$totalDikembalikan = Peminjaman::where('status', 'Dikembalikan')
+    ->count();
 
-        $totalTerlambat = Peminjaman::where('status', 'Dipinjam')
-            ->whereNotNull('tanggal_kembali')
-            ->whereDate('tanggal_kembali', '<', Carbon::today())
-            ->count();
-
+// Menghitung peminjaman yang terlambat
+$totalTerlambat = Peminjaman::where('status', 'Dipinjam')
+    ->whereNotNull('tanggal_kembali')
+    ->whereDate('tanggal_kembali', '<', Carbon::today())
+    ->count();
+    
         $query = Peminjaman::withCount('bukus');
     
         if ($request->filled('search')) {
@@ -294,20 +301,69 @@ public function konfirmasi(Peminjaman $peminjaman)
         'denda'
     ));
 }
-/**
- * Memproses konfirmasi pengembalian buku.
- */
+
 public function kembalikan(Peminjaman $peminjaman)
 {
-    // Ubah status peminjaman menjadi Dikembalikan.
-    $peminjaman->update([
-        'status' => 'Dikembalikan',
-    ]);
+    // Cegah transaksi pengembalian ganda
+    if ($peminjaman->status === 'Dikembalikan') {
+        return redirect()
+            ->route('peminjaman.show', $peminjaman->id)
+            ->with('success', 'Buku sudah dikembalikan sebelumnya.');
+    }
 
-    // Kembali ke halaman detail dengan status terbaru.
+    DB::transaction(function () use ($peminjaman) {
+
+        // Ambil daftar buku dari detail_pinjam
+        $detailBuku = DB::table('detail_pinjam')
+            ->where('peminjaman_id', $peminjaman->id)
+            ->get();
+
+        // Hitung denda keterlambatan
+        $denda = 0;
+
+        if (
+            $peminjaman->tanggal_kembali &&
+            Carbon::parse($peminjaman->tanggal_kembali)
+                ->startOfDay()
+                ->isBefore(Carbon::today())
+        ) {
+            $hariTerlambat = Carbon::parse(
+                $peminjaman->tanggal_kembali
+            )->diffInDays(Carbon::today());
+
+            $denda = $hariTerlambat * 10000;
+        }
+
+        // Simpan transaksi ke tabel pengembalian
+        $pengembalianId = DB::table('pengembalian')
+            ->insertGetId([
+                'nama_peminjam' => $peminjaman->nama_peminjam,
+                'tanggal_pinjam' => $peminjaman->tanggal_pinjam,
+                'tanggal_kembali' => $peminjaman->tanggal_kembali,
+                'status' => 'Dikembalikan',
+                'denda' => $denda,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+
+        // Simpan setiap buku ke detail_kembali
+        foreach ($detailBuku as $detail) {
+            DB::table('detail_kembali')->insert([
+                'pengembalian_id' => $pengembalianId,
+                'buku_id' => $detail->buku_id,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+        }
+
+        // Ubah status peminjaman
+        $peminjaman->update([
+            'status' => 'Dikembalikan',
+        ]);
+    });
+
     return redirect()
         ->route('peminjaman.show', $peminjaman->id)
         ->with('success', 'Buku berhasil dikembalikan.');
-
-        }
+}
 }

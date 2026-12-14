@@ -497,147 +497,165 @@
             }
         }
 
-        /* ==================================
-           CETAK DUA SISI
-        ================================== */
+        
+/* ==================================
+   CETAK DUA SISI
+================================== */
 
-        @media print {
+@page {
+    size: 85.6mm 54mm;
+    margin: 0;
+}
 
-            @page {
-                size: 85.6mm 54mm;
-                margin: 0;
-            }
+@media print {
 
-            html,
-            body {
-                width: 85.6mm !important;
-                margin: 0 !important;
-                padding: 0 !important;
-                background: white !important;
-            }
+    html,
+    body {
+        width: 85.6mm !important;
+        height: 54mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: white !important;
+    }
 
-            .kartu-page {
-                display: block !important;
-                width: 85.6mm !important;
-                min-height: 0 !important;
-                margin: 0 !important;
-                padding: 0 !important;
-            }
+    body {
+        overflow: hidden !important;
+    }
 
-            .kartu-toolbar,
-            .kartu-note,
-            .kartu-heading {
-                display: none !important;
-            }
+    .kartu-page {
+        display: block !important;
+        width: 85.6mm !important;
+        height: 54mm !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
 
-            .kartu-preview {
-                display: block !important;
-                width: 85.6mm !important;
-                margin: 0 !important;
-            }
+    .kartu-toolbar,
+    .kartu-note,
+    .kartu-heading {
+        display: none !important;
+    }
 
-            .kartu-wrapper {
-                display: block !important;
-                width: 85.6mm !important;
-                height: 54mm !important;
-                margin: 0 !important;
-                padding: 0 !important;
-            }
+    .kartu-preview {
+        display: block !important;
+        width: 85.6mm !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
 
-            .kartu-sisi {
-                width: 85.6mm !important;
-                height: 54mm !important;
-                aspect-ratio: auto !important;
-                border: none !important;
-                border-radius: 0 !important;
-                box-shadow: none !important;
-                overflow: hidden !important;
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
-            }
+    .kartu-wrapper {
+        display: block !important;
+        width: 85.6mm !important;
+        height: 54mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        flex: none !important;
+    }
 
-            .kartu-wrapper:first-child {
-                break-after: page !important;
-                page-break-after: always !important;
-            }
+    .kartu-sisi {
+        display: flex !important;
+        width: 85.6mm !important;
+        height: 54mm !important;
+        min-width: 85.6mm !important;
+        min-height: 54mm !important;
+        aspect-ratio: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        overflow: hidden !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
 
-            .kartu-wrapper:last-child {
-                break-after: auto !important;
-                page-break-after: auto !important;
-            }
+    /* Halaman depan */
+    .kartu-wrapper:first-child {
+        break-after: page !important;
+        page-break-after: always !important;
+    }
 
-            .depan-content {
-                padding-bottom: 7mm !important;
-            }
+    /* Halaman belakang */
+    .kartu-wrapper:last-child {
+        break-after: auto !important;
+        page-break-after: auto !important;
+    }
 
-            .depan-logo {
-                width: 23mm !important;
-                height: 21mm !important;
-                margin-bottom: 2mm !important;
-            }
+    .depan-content {
+        padding-bottom: 7mm !important;
+    }
 
-            .depan-judul h2 {
-                font-size: 10pt !important;
-                letter-spacing: .5px !important;
-            }
+    .depan-logo {
+        width: 23mm !important;
+        height: 21mm !important;
+        margin-bottom: 2mm !important;
+    }
 
-            .belakang-content {
-                padding: 4mm 4mm !important;
-                gap: 3mm !important;
-            }
+    .depan-judul h2 {
+        font-size: 10pt !important;
+        letter-spacing: .5px !important;
+    }
 
-            .belakang-foto {
-                border-radius: 2mm !important;
-                border-width: .4mm !important;
-            }
+    .belakang-content {
+        padding: 4mm !important;
+        gap: 3mm !important;
+    }
 
-            .belakang-foto i {
-                font-size: 25pt !important;
-            }
+    .belakang-foto {
+        border-radius: 2mm !important;
+        border-width: .4mm !important;
+    }
 
-            .belakang-label {
-                font-size: 5pt !important;
-                margin-bottom: 1.5mm !important;
-                padding: 1mm 1.5mm !important;
-            }
+    .belakang-foto i {
+        font-size: 25pt !important;
+    }
 
-            .belakang-data h2 {
-                font-size: 9pt !important;
-                margin-bottom: 2mm !important;
-            }
+    .belakang-label {
+        font-size: 5pt !important;
+        margin-bottom: 1.5mm !important;
+        padding: 1mm 1.5mm !important;
+    }
 
-            .identitas-item {
-                grid-template-columns: 23mm 2mm minmax(0, 1fr) !important;
-                gap: 1mm !important;
-                margin-bottom: 1.8mm !important;
-            }
+    .belakang-data h2 {
+        font-size: 9pt !important;
+        margin-bottom: 2mm !important;
+    }
 
-            .identitas-item span,
-            .identitas-item strong {
-                font-size: 5.5pt !important;
-                line-height: 1.4 !important;
-            }
+    .identitas-item {
+        grid-template-columns: 23mm 2mm minmax(0, 1fr) !important;
+        gap: 1mm !important;
+        margin-bottom: 1.8mm !important;
+    }
 
-            .belakang-footer {
-                min-height: 8mm !important;
-                padding: 1mm 4mm !important;
-                gap: 2mm !important;
-                border-top: .3mm solid #edf2ed !important;
-            }
+    .identitas-item span,
+    .identitas-item strong {
+        font-size: 5.5pt !important;
+        line-height: 1.4 !important;
+    }
 
-            .belakang-footer img {
-                width: 8mm !important;
-                height: 6mm !important;
-            }
+    .belakang-footer {
+        min-height: 8mm !important;
+        padding: 1mm 4mm !important;
+        gap: 2mm !important;
+        border-top: .3mm solid #edf2ed !important;
+    }
 
-            .belakang-footer strong {
-                font-size: 8pt !important;
-            }
+    .belakang-footer img {
+        width: 8mm !important;
+        height: 6mm !important;
+    }
 
-            .belakang-footer span {
-                font-size: 5pt !important;
-            }
-        }
+    .belakang-footer strong {
+        font-size: 8pt !important;
+    }
+
+    .belakang-footer span {
+        font-size: 5pt !important;
+    }
+}
+
     </style>
 </head>
 

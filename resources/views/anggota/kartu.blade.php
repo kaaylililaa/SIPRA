@@ -315,24 +315,26 @@
         /* FOTO ANGGOTA */
 
         .belakang-foto {
-            width: 29%;
-            height: 76%;
-            flex-shrink: 0;
-            border-radius: 13px;
-            overflow: hidden;
-            background: linear-gradient(145deg, #e5f3e6, #d1ead4);
-            border: 2px solid #b8ddbd;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #66ad73;
-        }
+    width: 29%;
+    height: 76%;
+    flex: 0 0 29%;
+    border-radius: 13px;
+    overflow: hidden;
+    background: linear-gradient(145deg, #e5f3e6, #d1ead4);
+    border: 2px solid #b8ddbd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #66ad73;
+}
 
-        .belakang-foto img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+.foto-anggota {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
 
         .belakang-foto i {
             font-size: 55px;
@@ -604,9 +606,9 @@
     }
 
     .belakang-foto {
-        border-radius: 2mm !important;
-        border-width: .4mm !important;
-    }
+    position: relative;
+    overflow: hidden;
+}
 
     .belakang-foto i {
         font-size: 25pt !important;
@@ -765,23 +767,15 @@
 
                 <div class="belakang-content">
 
-                    {{-- FOTO ANGGOTA --}}
-                    <div class="belakang-foto">
-
-                        @if(!empty($anggota->foto))
-
-    <img
-        src="{{ asset('images/anggota/' . $anggota->foto) }}"
-        alt="Foto {{ $anggota->nama }}"
-    >
-
-@else
-
-    <i class="bi bi-person-fill"></i>
-
+                   <div class="belakang-foto">
+    @if(!empty($anggota->foto))
+        <img class="foto-anggota"
+             src="{{ asset('images/anggota/' . rawurlencode($anggota->foto)) }}"
+             alt="Foto {{ $anggota->nama }}">
+    @else
+        <i class="bi bi-person-fill"></i>
     @endif
-
-                    </div>
+</div>
 
                     {{-- DATA ANGGOTA --}}
                     <div class="belakang-data">
@@ -850,6 +844,7 @@
 
 <script>
 
+
 async function downloadKartuPDF() {
     const tombol = document.querySelector('.btn-download');
 
@@ -866,19 +861,70 @@ async function downloadKartuPDF() {
         tombol.innerHTML =
             '<i class="bi bi-hourglass-split"></i> Membuat PDF...';
 
+        // Tunggu font selesai dimuat
         await document.fonts.ready;
 
-        // Tunggu semua gambar selesai dimuat
-        await Promise.all(
-            Array.from(document.images).map(img => {
-                if (img.complete) return Promise.resolve();
+        // Tunggu seluruh gambar selesai dimuat
+        const semuaGambar = Array.from(
+            document.querySelectorAll('.kartu-sisi img')
+        );
 
-                return new Promise(resolve => {
-                    img.onload = resolve;
-                    img.onerror = resolve;
+        await Promise.all(
+            semuaGambar.map(async (img) => {
+
+                if (!img.complete) {
+                    await new Promise((resolve, reject) => {
+                        img.onload = resolve;
+                        img.onerror = () => reject(
+                            new Error('Gambar gagal dimuat: ' + img.src)
+                        );
+                    });
+                }
+
+                if (img.naturalWidth === 0) {
+                    throw new Error('Gambar tidak ditemukan: ' + img.src);
+                }
+
+                if (img.decode) {
+                    await img.decode();
+                }
+
+                // Periksa resolusi foto asli
+                console.log('Resolusi gambar:', {
+                    nama: img.alt,
+                    width: img.naturalWidth,
+                    height: img.naturalHeight
                 });
             })
         );
+
+        const foto = document.querySelector('img.foto-anggota');
+
+if (foto) {
+    const kotak = foto.parentElement;
+    const rasio = kotak.clientWidth / kotak.clientHeight;
+
+    let lebar = foto.naturalWidth;
+    let tinggi = foto.naturalHeight;
+
+    if (lebar / tinggi > rasio) {
+        lebar = Math.round(tinggi * rasio);
+    } else {
+        tinggi = Math.round(lebar / rasio);
+    }
+
+    const crop = document.createElement('canvas');
+    crop.width = lebar;
+    crop.height = tinggi;
+
+    const x = (foto.naturalWidth - lebar) / 2;
+    crop.getContext('2d').drawImage(
+        foto, x, 0, lebar, tinggi, 0, 0, lebar, tinggi
+    );
+
+    foto.src = crop.toDataURL('image/png');
+    await foto.decode();
+}
 
         const kartu = document.querySelectorAll('.kartu-sisi');
 
@@ -891,72 +937,59 @@ async function downloadKartuPDF() {
             orientation: 'landscape',
             unit: 'mm',
             format: [lebarPDF, tinggiPDF],
-            compress: true
+            compress: false
         });
 
         for (let i = 0; i < kartu.length; i++) {
 
             const elemen = kartu[i];
 
-            // Ambil ukuran kartu sebenarnya
             const ukuran = elemen.getBoundingClientRect();
 
+            // Render dengan resolusi lebih tinggi
             const canvas = await html2canvas(elemen, {
-    scale: 4,
-    width: ukuran.width,
-    height: ukuran.height,
-    useCORS: true,
-    allowTaint: false,
-    backgroundColor: '#ffffff',
-    logging: false,
+                scale: 6,
+                width: ukuran.width,
+                height: ukuran.height,
+                useCORS: true,
+                allowTaint: false,
+                backgroundColor: '#ffffff',
+                logging: false,
+                imageTimeout: 15000,
+                removeContainer: true
+            });
 
-    onclone: function(clonedDoc) {
+            console.log('Resolusi kartu:', {
+                sisi: i === 0 ? 'Depan' : 'Belakang',
+                width: canvas.width,
+                height: canvas.height
+            });
 
-        const kartuClone = clonedDoc.querySelector(
-            '.kartu-sisi.' + (
-                elemen.classList.contains('kartu-depan')
-                    ? 'kartu-depan'
-                    : 'kartu-belakang'
-            )
-        );
-
-        if (!kartuClone) return;
-
-        const foto = kartuClone.querySelector('.belakang-foto');
-        const gambar = foto?.querySelector('img');
-
-        if (gambar) {
-            foto.style.backgroundImage = `url("${gambar.src}")`;
-            foto.style.backgroundSize = 'cover';
-            foto.style.backgroundPosition = 'center';
-            gambar.style.display = 'none';
-        }
-    }
-});
-
-            console.log('HASIL PDF:', {
-    canvasWidth: canvas.width,
-    canvasHeight: canvas.height,
-    canvasRatio: canvas.width / canvas.height,
-    targetRatio: 85.6 / 54
-});
-            const hasilGambar = canvas.toDataURL(
-                'image/png'
-            );
+            // Simpan sebagai PNG tanpa kompresi JPEG
+            const hasilGambar = canvas.toDataURL('image/png');
 
             if (i > 0) {
-                pdf.addPage([lebarPDF, tinggiPDF], 'landscape');
+                pdf.addPage(
+                    [lebarPDF, tinggiPDF],
+                    'landscape'
+                );
             }
 
-            // Masukkan gambar sesuai rasio kartu
+            // Masukkan gambar ke PDF
             pdf.addImage(
                 hasilGambar,
                 'PNG',
                 0,
                 0,
                 lebarPDF,
-                tinggiPDF
+                tinggiPDF,
+                undefined,
+                'NONE'
             );
+
+            // Bersihkan canvas
+            canvas.width = 0;
+            canvas.height = 0;
         }
 
         pdf.save('Kartu-Anggota-SIPRA.pdf');

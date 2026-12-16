@@ -7,15 +7,18 @@
 @section('header-actions')
     <div class="header-book-actions">
 
-        <div class="header-search">
-            <i class="bi bi-search-heart"></i>
-            <input
-                type="text"
-                id="searchBuku"
-                placeholder="Cari Buku..."
-                autocomplete="off"
-            >
-        </div>
+        <form action="{{ route('buku.index') }}" method="GET" class="header-search">
+    <i class="bi bi-search-heart"></i>
+
+    <input
+        type="text"
+        name="search"
+        id="searchBuku"
+        value="{{ request('search') }}"
+        placeholder="Cari Buku..."
+        autocomplete="off"
+    >
+</form>
 
         <a href="{{ route('kategori.index') }}" class="header-btn-category">
             <i class="bi bi-funnel-fill"></i>
@@ -192,19 +195,19 @@
 </div>
             </article>
 
-        @empty
+       @empty
 
-            <div class="buku-empty">
-                <i class="bi bi-book"></i>
-                <p>Belum ada data buku.</p>
-            </div>
+    <div class="buku-empty">
+        <i class="bi bi-book"></i>
 
-        @endforelse
+        <p>
+            {{ request('search')
+                ? 'Buku yang dicari tidak ditemukan.'
+                : 'Belum ada data buku.' }}
+        </p>
+    </div>
 
-        <div class="buku-empty buku-search-empty" id="bukuSearchEmpty" hidden>
-            <i class="bi bi-search"></i>
-            <p>Buku yang dicari tidak ditemukan.</p>
-        </div>
+@endforelse
 
     </div>
 
@@ -262,35 +265,7 @@
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 
-   // PENCARIAN BUKU
-    const searchInput = document.getElementById('searchBuku');
-    const bookCards = document.querySelectorAll('.buku-card');
-    const searchEmpty = document.getElementById('bukuSearchEmpty');
 
-    if (searchInput) {
-        searchInput.addEventListener('input', function () {
-            const keyword = this.value.toLowerCase().trim();
-            let visibleCount = 0;
-
-            bookCards.forEach(function (card) {
-                const matched = card.textContent
-                    .toLowerCase()
-                    .includes(keyword);
-
-                card.style.display = matched ? 'flex' : 'none';
-
-                if (matched) {
-                    visibleCount++;
-                }
-            });
-
-            if (searchEmpty) {
-                searchEmpty.hidden = !(
-                    keyword && visibleCount === 0
-                );
-            }
-        });
-    }
     // MODAL HAPUS
     const deleteModal = document.getElementById('deleteModal');
     const deleteBookTitle = document.getElementById('deleteBookTitle');

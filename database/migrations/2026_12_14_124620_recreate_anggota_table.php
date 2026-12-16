@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -9,27 +8,15 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('anggota', function (Blueprint $table) {
-            $table->id();
-
-            $table->foreignId('user_id')
-                ->nullable()
-                ->constrained('users')
-                ->nullOnDelete();
-
-            $table->string('nama');
-            $table->string('nik', 16)->unique();
-            $table->string('tempat_lahir', 100);
-            $table->date('tanggal_lahir');
-            $table->text('alamat');
-            $table->string('foto')->nullable();
-
-            $table->timestamps();
+        Schema::table('buku', function (Blueprint $table) {
+            $table->string('isbn', 20)->nullable()->change();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('anggota');
+        Schema::table('buku', function (Blueprint $table) {
+            $table->string('isbn', 20)->nullable(false)->change();
+        });
     }
 };

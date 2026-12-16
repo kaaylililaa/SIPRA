@@ -9,16 +9,28 @@ use Illuminate\Support\Facades\DB;
 
 class BukuController extends Controller
 {
-    public function index(Request $request)
+    
+public function index(Request $request)
 {
-      $bukus = \App\Models\Buku::with('kategori')
-        ->orderBy('created_at', 'desc')
-        ->paginate(5);
+    $search = $request->input('search');
 
-    $totalBuku = \App\Models\Buku::count();
+    $bukus = Buku::with('kategori')
+        ->when($search, function ($query, $search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('judul_buku', 'like', "%{$search}%")
+                    ->orWhere('nama_pengarang', 'like', "%{$search}%")
+                    ->orWhere('nama_penerbit', 'like', "%{$search}%")
+                    ->orWhere('isbn', 'like', "%{$search}%")
+                    ->orWhere('kode_perpus', 'like', "%{$search}%");
+            });
+        })
+        ->orderBy('created_at', 'desc')
+        ->paginate(5)
+        ->withQueryString();
+
+    $totalBuku = Buku::count();
 
     return view('buku.index', compact('bukus', 'totalBuku'));
-
 }
 
     public function create()
@@ -38,7 +50,7 @@ public function store(Request $request)
         'nama_penerbit' => 'required|string|max:255',
         'tahun_terbit' => 'required|integer',
         'kode_perpus' => 'nullable|string|max:50',
-        'isbn' => 'nullable|string|max:50',
+        'isbn' => 'nullable|string|max:255',
         'gambar_sampul' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
     ]);
 
